@@ -6,7 +6,7 @@ import {
 } from "../data/faq-content";
 
 const ARTICLE =
-  "space-y-6 rounded-2xl border border-border p-4 text-[15px] leading-relaxed sm:p-6";
+  "space-y-6 rounded-2xl border border-border bg-card p-4 text-[15px] leading-relaxed sm:p-6";
 
 export function TermsSection() {
   return (

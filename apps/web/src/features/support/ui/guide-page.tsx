@@ -13,25 +13,24 @@ export function SystemGuidePage({ role }: { role?: string | undefined }) {
   const guide = GUIDE_BY_ROLE[active];
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="mx-auto max-w-4xl space-y-8 px-4 pt-24 pb-16 sm:px-6">
-        <SupportHero
-          title="Hướng dẫn sử dụng TicketHub"
-          description="Các bước đơn giản dành cho người mua vé, ban tổ chức và nhân viên soát vé."
-          tabs={GUIDE_ROLES}
-          activeKey={active}
-          basePath="/guide"
-          param="role"
-        />
-
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-muted p-4 sm:p-6">
+    <div className="min-h-screen bg-muted">
+      <SupportHero
+        title="Hướng dẫn sử dụng TicketHub"
+        description="Các bước đơn giản dành cho người mua vé, ban tổ chức và nhân viên soát vé."
+        tabs={GUIDE_ROLES}
+        activeKey={active}
+        basePath="/guide"
+        param="role"
+      />
+      <div className="mx-auto max-w-4xl space-y-8 px-4 pt-8 pb-16 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-card p-4 sm:p-6">
           <p className="text-[15px]">{guide.summary}</p>
           <Button asChild>
             <Link href={guide.ctaHref}>{guide.ctaLabel}</Link>
           </Button>
         </div>
 
-        <ol className="divide-y divide-border rounded-2xl border border-border">
+        <ol className="divide-y divide-border rounded-2xl border border-border bg-card">
           {guide.steps.map((step, index) => (
             <li key={step.title} className="flex gap-4 p-4 sm:p-6">
               <span

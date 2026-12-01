@@ -22,7 +22,7 @@ export function FaqExplorer() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap gap-4 rounded-2xl bg-muted p-4 sm:p-6">
+      <div className="flex flex-wrap gap-4 rounded-2xl border border-border bg-card p-4 sm:p-6">
         <div className="w-full min-w-0 space-y-2 sm:w-auto sm:flex-1">
           <label
             htmlFor="faq-search"
@@ -73,7 +73,7 @@ export function FaqExplorer() {
         </div>
       </div>
 
-      <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border">
+      <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
         {items.length === 0 ? (
           <div className="space-y-2 p-6 text-center">
             <p role="status" className="text-[15px] text-muted-foreground">

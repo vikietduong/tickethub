@@ -64,6 +64,11 @@ describe("Design tokens: mau nhan cham", () => {
       [token("primary"), token("checkout-page")],
       [token("foreground"), token("background")],
       [token("muted-foreground"), token("background")],
+      [token("background"), token("surface-dark")],
+      [token("border"), token("surface-dark")],
+      [token("accent"), token("surface-dark")],
+      [token("muted-foreground"), token("muted")],
+      [token("primary"), token("muted")],
       [token("success"), white],
       [token("success"), token("success-soft")],
     ];
