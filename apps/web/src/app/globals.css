@@ -113,6 +113,28 @@
   }
 }
 
+/* Chuyển động mở và đóng nội dung hỗ trợ. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(details::details-content) and
+    (interpolate-size: allow-keywords) {
+    .support-disclosure::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        block-size 180ms ease,
+        opacity 180ms ease,
+        content-visibility 180ms allow-discrete;
+    }
+
+    .support-disclosure[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
+
 /* Boarding-pass / digital wallet perforated ticket notch */
 .ticket-notch-horizontal {
   position: relative;
