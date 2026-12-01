@@ -62,6 +62,8 @@ describe("Design tokens: mau nhan cham", () => {
       [token("accent-foreground"), token("accent")],
       [token("primary"), white],
       [token("primary"), token("checkout-page")],
+      [token("foreground"), token("background")],
+      [token("muted-foreground"), token("background")],
       [token("success"), white],
       [token("success"), token("success-soft")],
     ];
@@ -109,16 +111,6 @@ describe("Design tokens: mau nhan cham", () => {
       source,
       /\{savedMessage && \([\s\S]{0,160}?bg-success-soft[^"]*text-success/,
     );
-  });
-
-  test("chu tren nen toi cua hero dat tuong phan 4.5", () => {
-    const hero = readFileSync(
-      path.join(WEB, "src/features/support/ui/support-hero.tsx"),
-      "utf8",
-    );
-    const eyebrow = hero.match(/uppercase tracking-wider text-([a-z-]+)"/)?.[1];
-    assert.ok(eyebrow, "khong tim thay nhan hero");
-    assert.ok(contrast(token(eyebrow), token("surface-dark")) >= 4.5, eyebrow);
   });
 
   test("dung mau boi den mac dinh cua trinh duyet", () => {

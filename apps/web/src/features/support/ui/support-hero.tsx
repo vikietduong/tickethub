@@ -1,17 +1,6 @@
 import Link from "next/link";
-import type { LucideIcon } from "lucide-react";
 
-interface HeroTab {
-  key: string;
-  label: string;
-  icon: LucideIcon;
-}
-
-// Banner dau trang dung chung cho /faq va /guide. Tab la lien ket (?param=key),
-// khong can JavaScript o trinh duyet.
 export function SupportHero({
-  eyebrow,
-  eyebrowIcon: EyebrowIcon,
   title,
   description,
   tabs,
@@ -19,49 +8,38 @@ export function SupportHero({
   basePath,
   param,
 }: {
-  eyebrow: string;
-  eyebrowIcon: LucideIcon;
   title: string;
   description: string;
-  tabs: HeroTab[];
+  tabs: { key: string; label: string }[];
   activeKey: string;
   basePath: string;
   param: string;
 }) {
   return (
-    <section className="bg-surface-dark text-white pt-24 pb-10 border-b border-border">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div className="max-w-2xl space-y-2.5">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-accent">
-            <EyebrowIcon className="size-3.5" aria-hidden="true" /> {eyebrow}
-          </span>
-          <h1 className="text-[24px] sm:text-[30px] font-extrabold tracking-tight leading-tight">
-            {title}
-          </h1>
-          <p className="text-[13.5px] text-white/75 leading-relaxed">
-            {description}
-          </p>
-        </div>
-        <nav aria-label={title} className="mt-6 flex flex-wrap gap-2">
-          {tabs.map(({ key, label, icon: Icon }) => (
-            <Link
-              key={key}
-              href={`${basePath}?${param}=${key}`}
-              prefetch={false}
-              scroll={false}
-              aria-current={key === activeKey ? "page" : undefined}
-              className={`h-9 px-3.5 rounded-md text-[13px] font-bold inline-flex items-center gap-2 transition-colors ${
-                key === activeKey
-                  ? "bg-primary text-white"
-                  : "bg-white/10 text-white/80 hover:bg-white/15 hover:text-white"
-              }`}
-            >
-              <Icon className="size-3.5" aria-hidden="true" />
-              {label}
-            </Link>
-          ))}
-        </nav>
+    <section className="space-y-6">
+      <div className="space-y-2">
+        <h1 className="text-[28px] leading-tight font-semibold">{title}</h1>
+        <p className="text-[15px] leading-relaxed text-muted-foreground">
+          {description}
+        </p>
       </div>
+      <nav
+        aria-label={title}
+        className="flex flex-wrap gap-x-6 border-b border-border"
+      >
+        {tabs.map(({ key, label }) => (
+          <Link
+            key={key}
+            href={{ pathname: basePath, query: { [param]: key } }}
+            prefetch={false}
+            scroll={false}
+            aria-current={key === activeKey ? "page" : undefined}
+            className="inline-flex min-h-11 items-center text-[15px] text-muted-foreground decoration-2 underline-offset-8 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:font-semibold aria-[current=page]:text-primary aria-[current=page]:underline"
+          >
+            {label}
+          </Link>
+        ))}
+      </nav>
     </section>
   );
 }

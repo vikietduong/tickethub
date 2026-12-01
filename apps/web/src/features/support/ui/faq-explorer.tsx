@@ -1,125 +1,126 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
+import { Button } from "@/shared/ui/button";
+import { Input } from "@/shared/ui/input";
 import { FAQ_CATEGORIES, FAQ_ITEMS } from "../data/faq-content";
 
-// Phan duy nhat can trinh duyet: tim kiem va loc cau hoi. Moi cau hoi la <details> tu mo/dong.
 export function FaqExplorer() {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<string>("all");
+  const [category, setCategory] = useState("all");
 
-  const items = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return FAQ_ITEMS.filter(
-      (item) =>
-        (category === "all" || item.category === category) &&
-        (!q ||
-          item.question.toLowerCase().includes(q) ||
-          item.answer.toLowerCase().includes(q)),
-    );
-  }, [query, category]);
+  const normalizedQuery = query.trim().toLowerCase();
+  const items = FAQ_ITEMS.filter(
+    (item) =>
+      (category === "all" || item.category === category) &&
+      (!normalizedQuery ||
+        item.question.toLowerCase().includes(normalizedQuery) ||
+        item.answer.toLowerCase().includes(normalizedQuery)),
+  );
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <aside className="lg:col-span-4 space-y-4">
-        <div className="bg-card border border-border rounded-lg p-4 shadow-sm space-y-3">
+    <div className="space-y-8">
+      <div className="flex flex-wrap gap-4 rounded-2xl bg-muted p-4 sm:p-6">
+        <div className="w-full min-w-0 space-y-2 sm:w-auto sm:flex-1">
           <label
             htmlFor="faq-search"
-            className="block text-[12px] font-bold uppercase tracking-wider text-muted-foreground"
+            className="block text-[13px] font-semibold"
           >
             Tìm câu hỏi
           </label>
           <div className="relative">
             <Search
-              className="size-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2"
               aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-4 my-auto size-4 text-muted-foreground"
             />
-            <input
+            <Input
               id="faq-search"
-              type="text"
+              type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(event) => setQuery(event.target.value)}
               placeholder="Ví dụ: hoàn tiền, mã QR"
-              className="w-full h-9 pl-9 pr-3 rounded-md border border-border bg-muted text-[13px] text-foreground focus:outline-none focus:border-primary"
+              className="border-control-border bg-background pl-10 shadow-sm"
             />
           </div>
-          <div className="pt-2 space-y-1">
-            {FAQ_CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setCategory(cat.id)}
-                aria-pressed={category === cat.id}
-                className={`w-full text-left px-3 py-2 rounded-md text-[13px] font-semibold transition-colors ${
-                  category === cat.id
-                    ? "bg-accent text-accent-foreground"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
+        </div>
+        <div className="w-full space-y-2 sm:w-auto">
+          <label
+            htmlFor="faq-topic"
+            className="block text-[13px] font-semibold"
+          >
+            Chủ đề
+          </label>
+          <div className="relative">
+            <select
+              id="faq-topic"
+              value={category}
+              onChange={(event) => setCategory(event.target.value)}
+              className="h-12 w-full appearance-none rounded-full border border-control-border bg-background pr-10 pl-4 text-[15px] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              {FAQ_CATEGORIES.map(({ id, label }) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-4 my-auto size-4 text-muted-foreground"
+            />
           </div>
         </div>
-        <div className="bg-card border border-border rounded-lg p-4 shadow-sm space-y-2">
-          <h2 className="text-[14px] font-bold text-foreground">
-            Cần hướng dẫn từng bước?
-          </h2>
-          <p className="text-[12.5px] text-muted-foreground leading-relaxed">
-            Xem hướng dẫn dành cho người mua vé, ban tổ chức và nhân viên soát
-            vé.
-          </p>
-          <Link
-            href="/guide"
-            className="inline-flex items-center text-[13px] font-bold text-primary hover:underline pt-1"
-          >
-            Mở trang Hướng dẫn sử dụng
-          </Link>
-        </div>
-      </aside>
+      </div>
 
-      <div className="lg:col-span-8 space-y-3">
+      <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border">
         {items.length === 0 ? (
-          <div className="bg-card border border-border rounded-lg p-8 text-center">
-            <p className="text-[14px] font-semibold text-foreground">
+          <div className="space-y-2 p-6 text-center">
+            <p role="status" className="text-[15px] text-muted-foreground">
               Không tìm thấy câu hỏi phù hợp.
             </p>
-            <button
+            <Button
               type="button"
+              variant="secondary"
               onClick={() => {
                 setQuery("");
                 setCategory("all");
               }}
-              className="mt-3 h-8 px-3 rounded-md bg-muted border border-border text-[12px] font-bold text-foreground"
             >
               Xóa bộ lọc
-            </button>
+            </Button>
           </div>
         ) : (
           items.map((item, index) => (
             <details
               key={item.id}
-              open={index === 0 && !query && category === "all"}
-              className="group bg-card border border-border rounded-lg overflow-hidden shadow-sm"
+              open={index === 0 && !normalizedQuery && category === "all"}
+              className="group"
             >
-              <summary className="cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-4 hover:bg-muted/60 transition-colors">
-                <h3 className="text-[14.5px] font-bold text-foreground leading-snug">
-                  {item.question}
-                </h3>
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 text-[15px] font-semibold hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:px-6">
+                {item.question}
                 <ChevronDown
-                  className="size-4 text-muted-foreground shrink-0 transition-transform group-open:rotate-180 group-open:text-primary"
                   aria-hidden="true"
+                  className="size-4 shrink-0 text-muted-foreground group-open:rotate-180 motion-safe:transition-transform"
                 />
               </summary>
-              <p className="px-5 pb-4 pt-3 border-t border-border/60 text-[13.5px] text-muted-foreground leading-relaxed">
+              <p className="px-4 pb-4 text-[15px] leading-relaxed text-muted-foreground sm:px-6">
                 {item.answer}
               </p>
             </details>
           ))
         )}
       </div>
+
+      <section className="space-y-2">
+        <h2 className="text-[17px] font-semibold">Cần hướng dẫn từng bước?</h2>
+        <p className="text-[15px] leading-relaxed text-muted-foreground">
+          Xem hướng dẫn dành cho người mua vé, ban tổ chức và nhân viên soát vé.
+        </p>
+        <Button asChild variant="link" className="px-0 underline">
+          <Link href="/guide">Mở trang Hướng dẫn sử dụng</Link>
+        </Button>
+      </section>
     </div>
   );
 }

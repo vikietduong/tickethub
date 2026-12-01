@@ -49,6 +49,13 @@ const STANDARD_FILES = [
     (name) => `features/event/ui/${name}.tsx`,
   ),
   ...[
+    "support-hero",
+    "faq-page",
+    "faq-explorer",
+    "legal-sections",
+    "guide-page",
+  ].map((name) => `features/support/ui/${name}.tsx`),
+  ...[
     "buyer-order-detail-page",
     "buyer-orders-page",
     "order-details",
